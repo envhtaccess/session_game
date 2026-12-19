@@ -1,0 +1,97 @@
+#mainMenu{
+  --menu-image:url('menu.png');--px:max(1px,.21em);
+  position:absolute;inset:0;z-index:3;isolation:isolate;overflow:hidden;
+  font-size:min(1cqw,1.82cqh);background:#0d191b;color:var(--milk)
+}
+#mainMenu:not([hidden])+#board{visibility:hidden}
+.keyArt,.menuShade{position:absolute;inset:0;pointer-events:none}
+.keyArt{background:var(--menu-image) center center/100% 100% no-repeat}
+.menuShade{
+  background:linear-gradient(180deg,#050c12a1,transparent 23%,transparent 55%,#14060b42 73%,#12070bc4),
+   radial-gradient(ellipse at 50% 45%,transparent 52%,#10091755 100%)
+}
+#gameName{position:absolute;left:54%;top:5.8%;transform:translateX(-50%) rotate(-4deg);margin:0;text-align:center;white-space:nowrap;line-height:1;font-size:1em;isolation:isolate;filter:drop-shadow(.36em .58em 0 #190d13) drop-shadow(0 .4em .4em #160b0b80)}
+#gameName span{position:relative;display:block;font:6.42em/1.03 Press;letter-spacing:-.045em;padding-left:.045em;
+  background:linear-gradient(#fffde1 0% 40%,#ffe8a7 40% 56%,#ffd268 56% 73%,#ffb63e 73%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  -webkit-text-stroke:.025em currentColor
+}
+#gameName span:nth-child(2){
+  font-size:4.83em;letter-spacing:-.052em;
+  background-image:linear-gradient(#ffab58 0% 10%,#ff7754 10% 39%,#ff4838 39% 63%,#ef332f 63%);
+  margin-top:.09em
+}
+#gameName span:before,#gameName span:after{content:attr(data-label);position:absolute;inset:0;padding-left:inherit;pointer-events:none;z-index:-1}
+#gameName span:before{color:#1b0e16;-webkit-text-stroke:.19em #1b0e16;text-shadow:0 .105em #1b0e16}
+#gameName span:after{color:#ffdc79;-webkit-text-stroke:.022em #fff7c0;text-shadow:0 .048em #ca742c,0 .11em #8e3b1a}
+#gameName span:nth-child(2):before{-webkit-text-stroke-width:.23em}
+#gameName span:nth-child(2):after{color:#ff5532;-webkit-text-stroke-color:#ffae58;text-shadow:0 .055em #b22725,0 .115em #851b25}
+#gameName i{position:absolute;top:15%;left:-6%;width:2.55em;height:2.55em;background:#fff0a5;clip-path:polygon(43% 0,57% 0,57% 23%,72% 23%,72% 40%,100% 40%,100% 60%,72% 60%,72% 77%,57% 77%,57% 100%,43% 100%,43% 77%,28% 77%,28% 60%,0 60%,0 40%,28% 40%,28% 23%,43% 23%);animation:sparkle 4s steps(6) infinite}
+#gameName i+i{top:52%;left:102%;animation-delay:-2.1s;width:2em;height:2em}
+@keyframes sparkle{0%,32%,100%{scale:.68;opacity:.76}16%{scale:1.04;opacity:1}}
+.menuChoices{position:absolute;left:50%;bottom:6.7%;translate:-50% 0;display:grid;justify-items:center;gap:1.05em;filter:drop-shadow(0 .56em .32em #160c16ad)}
+.menuChoices .action{width:26em;height:5.25em;gap:.92em;white-space:nowrap;border-width:.29em}
+.menuChoices .wood{--top:#65412e;--base:#462924;--light:#b17b45;--bottom:#261520;color:#ffe7b5}
+.menuChoices .action b{font-size:2.25em;text-transform:none;letter-spacing:0}
+.menuChoices #mainPlay{height:6.22em}
+#mainPlay svg{width:2.37em;height:2.37em;filter:drop-shadow(0 .24em var(--bottom))}
+#mainPlay b{font:2.35em Press;letter-spacing:-.027em;text-transform:uppercase;text-shadow:0 .12em var(--bottom);margin-top:.18em}
+#mainMenu.saved #mainPlay b{font-size:1.89em}
+#mainHelp span{width:2.05em;height:2.05em}
+.menuTools{position:absolute;top:4.2%;right:3%;display:flex;gap:.95em}
+#mainLang b{font-weight:700;font-size:1.82em;text-shadow:0 .08em #231015}
+#panel .homeLink{display:block;color:#ffdea4;margin:.8em auto 0;font-size:1.72em;min-height:1.5em}
+#panel .homeLink:hover{color:#fff7d6;text-decoration:underline;text-underline-offset:.2em}
+#panel .homeLink+.lang{margin-top:.5em}
+@media(min-aspect-ratio:6/5) and (max-aspect-ratio:3/2){
+  .keyArt{background-size:114% 100%}
+  #gameName{font-size:1.13em;top:6.5%}
+  .menuChoices{font-size:1.15em}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5){
+  .menuTools{font-size:1.07em}
+  .menuChoices{font-size:1.09em}
+  #mainMenu.saved .menuChoices{font-size:1.02em;bottom:5%}
+}
+@media(max-aspect-ratio:6/5){
+  #mainMenu{
+    font-size:min(1.86cqw,1.08cqh);
+    background:radial-gradient(ellipse at 50% 8%,#143f3c,transparent 43%),linear-gradient(#06181b 15%,#131015 52%,#451e19 78%,#190e15);
+  }
+  .keyArt{top:26%;height:43%;background-size:100% auto;mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent)}
+  .menuShade{background:linear-gradient(transparent 54%,#180b1455 73%,#16081166),radial-gradient(ellipse at 50% 47%,transparent 42%,#06090e70)}
+  #gameName{top:10.7%;left:50%;font-size:1.07em}
+  .menuTools{top:2%;right:4%;gap:1.4em}
+  .menuTools .tile{width:5.35em;height:5.35em}
+  #mainLang b{font-size:2.28em}
+  .menuChoices{bottom:7.7%;font-size:1.42em}
+  #mainMenu.saved .menuChoices{bottom:4.2%;font-size:1.32em}
+  .menuChoices .action{height:5.7em}
+}
+@media(max-aspect-ratio:3/4){
+  .keyArt{top:24%;height:44%;background-size:max(100%,73cqh) auto}
+}
+@media(max-aspect-ratio:3/5){
+  #gameName{top:11.5%;font-size:1.12em}
+  .keyArt{top:24%;height:43%;background-size:125% 100%}
+  #mainMenu{background:radial-gradient(ellipse at 50% 10%,#194443,transparent 32%),linear-gradient(#071a1c 18%,#16141a 43%,#46211b 68%,#180c12)}
+  .menuChoices{bottom:8.8%;font-size:1.48em}
+  #mainMenu.saved .menuChoices{bottom:5.5%;font-size:1.36em}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:6/5){
+  .keyArt{height:57%;top:18%;background-size:100% max(100%, 58cqw)}
+  #gameName{top:5%;font-size:1.2em}
+  #mainMenu.saved .menuChoices{font-size:1.18em}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:9/10){
+  #gameName{top:10.8%;font-size:1.04em}
+  .keyArt{top:22%;height:51%;background-size:max(100%,85cqh) 100%}
+}
+@media(prefers-reduced-motion:reduce){#gameName i{animation:none}}
+
+
+#mainLeaders{position:absolute;left:3%;top:4.2%;width:auto;min-width:5.5em;height:3.5em;padding:0 .7em;font-size:1.05em;z-index:2}
+#mainLeaders b{font-size:1.25em;white-space:nowrap}
+#panel.leaderboard .lbRows{padding:0;text-align:left;list-style:none;margin:.5em 0;max-height:30vh;overflow:auto;overscroll-behavior:contain}
+#panel.leaderboard .lbRows li{padding:.32em .45em;margin:.2em 0;background:#ffffff0b;overflow-wrap:anywhere}
+#panel.leaderboard #lbStatus{margin:.5em 0}

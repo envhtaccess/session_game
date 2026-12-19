@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#161018">
+<title>Сессия на вылет</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="class.png" as="image">
+<link rel="preload" href="menu.png" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="menu.css">
+
+</head>
+<body>
+<main id="world">
+  <section id="mainMenu" aria-labelledby="gameName" inert>
+    <div class="keyArt"></div>
+    <div class="menuShade"></div>
+    <h1 id="gameName"><span></span><span></span><i></i><i></i></h1>
+    <div class="menuChoices">
+      <button id="mainPlay" class="action green"><svg viewBox="0 0 12 13" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v1h2v1h2v1h2v2h2v3H9v2H7v1H5v1H3v1H1Z"/></svg><b></b></button>
+      <button id="mainNew" class="action wood" hidden><b></b></button>
+      <button id="mainHelp" class="action wood"><span data-pic="help"></span><b></b></button>
+    </div>
+    <button id="mainLeaders" class="tile"><b></b></button>
+    <div class="menuTools">
+      <button id="mainLang" class="tile"><b></b></button>
+      <button id="mainSound" class="tile"></button>
+    </div>
+  </section>
+  <div id="board" inert>
+    <div id="scene">
+      <div id="art"></div>
+      <div id="glow"></div>
+      <div id="glint"></div>
+      <div id="steam"><i></i><i></i></div>
+      <div id="dust"></div>
+      <div id="tint"></div>
+    </div>
+    <div id="exam"><span data-pic="cap"></span><div><div id="progress"></div><h1 id="subject"></h1></div></div>
+    <nav>
+      <button id="sound" class="tile"></button>
+      <button id="help" class="tile" data-pic="help"></button>
+      <button id="pause" class="tile" data-pic="pause"></button>
+    </nav>
+    <button id="face" tabindex="-1" aria-hidden="true"></button>
+    <div id="bubble"><i></i><div id="line" aria-live="polite"></div></div>
+    <div id="rival" class="person"><span class="who"></span><span class="life"></span></div>
+    <div class="count easy"><span class="sign" data-pic="okay"></span><strong></strong><span class="kind"></span></div>
+    <div class="count hard"><span class="sign" data-pic="skull"></span><strong></strong><span class="kind"></span></div>
+    <div id="stack">
+      <div class="sheet third"></div><div class="sheet second"></div>
+      <div id="card" class="sheet first">
+        <div class="paper">
+          <div class="face-down">
+            <div class="head"></div>
+            <div class="rules"><i></i><i></i><i></i></div>
+            <span class="seal" data-pic="seal"></span>
+          </div>
+          <div class="face-up">
+            <div id="difficulty"></div>
+            <div id="question"></div>
+          </div>
+        </div>
+      </div>
+      <b id="boost">×2</b>
+    </div>
+    <div id="turn" role="status"><i></i><span id="turntext"></span><i></i></div>
+    <div id="buttons">
+      <button id="take" class="action green"><span data-pic="arrow"></span><b></b></button>
+      <button id="give" class="action red"><span data-pic="arrow"></span><b></b></button>
+    </div>
+    <div id="student" class="person"><span class="avatar" data-pic="boy"></span><div><div class="who"></div><div class="life"></div></div></div>
+    <div id="items">
+      <button class="slot" data-id="0" data-pic="cheat"></button>
+      <button class="slot" data-id="1" data-pic="cup"></button>
+      <button class="slot" data-id="2" data-pic="pen"></button>
+    </div>
+    <aside id="tip" hidden></aside>
+    <div id="flash"></div>
+  </div>
+  <div id="overlay" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="modalHeading"></section>
+  </div>
+</main>
+<script src="art.js"></script>
+<script src="duel.js"></script>
+<script src="words.js"></script>
+<script src="voices.js"></script>
+<script src="sound.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
